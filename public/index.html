@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ESP-12F Live Data</title>
+  <style>
+    body { font-family: Arial; background: #111; color: #0f0; padding: 20px; }
+    pre { background: #000; padding: 15px; border: 1px solid #0f0; }
+  </style>
+</head>
+<body>
+
+  <h1>ESP-12F Latest Data</h1>
+  <p>This page auto-refreshes every 5 seconds.</p>
+
+  <pre id="data">Waiting for data...</pre>
+
+  <script>
+    async function loadData() {
+      const res = await fetch("/api/latest");
+      const data = await res.json();
+      document.getElementById("data").textContent =
+        JSON.stringify(data, null, 2);
+    }
+
+    loadData();
+    setInterval(loadData, 5000);
+  </script>
+
+</body>
+</html>
